@@ -1,0 +1,56 @@
+import ByteArray from "ByteArray"
+import File from "File"
+import Fn from "Function"
+import IO from "IO"
+import Stream from "Stream"
+import StreamFile from "Stream/File"
+import Wish from "Wish"
+
+
+
+readStream = pipe(
+  IO.pTrace("reading from"),
+  StreamFile.readBytes,
+  IO.pTrace("read stream"),
+  (raw) => {
+    cancel = Stream.subscribe(
+      (e) => {
+        IO.pTrace("bad!", e)
+      },
+      (_byteArray) => {
+        IO.pTrace("byte array", ByteArray.toString(_byteArray))
+      },
+      () => IO.putLine("🏁"),
+    )(raw)
+    return cancel
+  },
+)
+main = () => {
+  // read a file stream
+  // cancelRead = readStream("./example.txt")
+  pipe(
+    IO.pTrace("raw!"),
+    ByteArray.fromString,
+    IO.pTrace("byte array"),
+    Wish.good,
+    map(IO.pTrace("wish inner")),
+    Stream.fromWish,
+    IO.pTrace("stream"),
+    StreamFile.writeBytes("./bus-station.log"),
+    IO.pTrace("post write"),
+    (raw) => {
+      IO.pTrace("RAW STREAM", raw)
+      cancel = Stream.subscribe(
+        (e) => {
+          IO.pTrace("bad!", e)
+        },
+        () => {
+          IO.putLine("whatever!")
+        },
+        () => IO.putLine("🏁"),
+      )(raw)
+      return cancel
+    },
+    IO.pTrace("canceller?"),
+  )("blah blah blah")
+}
