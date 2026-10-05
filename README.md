@@ -1,11 +1,3 @@
-# bus-station
+This project has been deprecated in favor of a solution in [party-bus](//github.com/brekk/party-bus)
 
-party-bus logging to a file
-
-### Development
-
-Generate random crap:
-
-```
-hexdump -vn1024 -e'4/4 "%08X" 1 "\n"' /dev/urandom > blah.log
-````
+✌️
